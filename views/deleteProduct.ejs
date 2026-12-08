@@ -1,0 +1,66 @@
+<%- include('partials/head', { title: 'Delete product', active: 'manage' }) %>
+<main id="main" class="shell page-main form-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span>Delete product</span>
+    </nav>
+    <section class="page-intro">
+        <div>
+            <span class="eyebrow">03 / INVENTORY MANAGEMENT</span>
+            <h1>Delete product<span class="brand-dot">.</span></h1>
+            <p>Review the record before confirming this action.</p>
+        </div>
+    </section>
+    <div class="form-layout delete-layout">
+        <aside class="form-aside delete-aside">
+            <span class="aside-icon" aria-hidden="true">!</span>
+            <h2>Permanent action.</h2>
+            <p>This product will be removed from the catalogue. This action cannot be undone.</p>
+        </aside>
+        <section class="form-panel">
+            <div class="record-preview">
+                <%- include('partials/media', { item: product }) %>
+                <div>
+                    <span class="eyebrow">PRODUCT / #<%= product.id %></span>
+                    <h2><%= product.name %></h2>
+                    <p><%= product.description || 'No description' %></p>
+                    <p>
+                        <%= product.brand %> · <%= product.stock_qty %> units · £<%= Number(product.price).toFixed(2) %>
+                    </p>
+                </div>
+            </div>
+            <div class="delete-warning" role="note">
+                <strong>Confirm deletion</strong>
+                <p>This action is permanent and requires the administrator password.</p>
+            </div>
+            <form action="/products/<%= product.id %>/delete" method="POST" data-delete-form>
+                <div class="fields">
+                    <div class="field field-wide">
+                        <label for="sure">Are you sure? <span>*</span></label>
+                        <select id="sure" name="sure" required>
+                            <option value="no" selected>No, keep this product</option>
+                            <option value="yes">Yes, delete this product</option>
+                        </select>
+                    </div>
+                    <div class="field field-wide">
+                        <label for="admin_pass">Admin password <span>*</span></label>
+                        <input
+                            type="password"
+                            id="admin_pass"
+                            name="admin_pass"
+                            autocomplete="current-password"
+                            required
+                            placeholder="Enter admin password"
+                        >
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <a class="btn btn-outline" href="/products/<%= product.id %>">Cancel</a>
+                    <button type="submit" class="btn btn-danger">Delete product</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+<%- include('partials/footer') %>

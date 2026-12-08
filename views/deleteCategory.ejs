@@ -1,0 +1,65 @@
+<%- include('partials/head', { title: 'Delete category', active: 'manage' }) %>
+<main id="main" class="shell page-main form-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span>Delete category</span>
+    </nav>
+    <section class="page-intro">
+        <div>
+            <span class="eyebrow">03 / INVENTORY MANAGEMENT</span>
+            <h1>Delete category<span class="brand-dot">.</span></h1>
+            <p>Review the record before confirming this action.</p>
+        </div>
+    </section>
+    <div class="form-layout delete-layout">
+        <aside class="form-aside delete-aside">
+            <span class="aside-icon" aria-hidden="true">!</span>
+            <h2>Permanent action.</h2>
+            <p>
+                A category can only be deleted when it contains no products. Move or remove its products first.
+            </p>
+        </aside>
+        <section class="form-panel">
+            <div class="record-preview">
+                <%- include('partials/media', { item: category }) %>
+                <div>
+                    <span class="eyebrow">CATEGORY / #<%= category.id %></span>
+                    <h2><%= category.name %></h2>
+                    <p><%= category.description || 'No description' %></p>
+                </div>
+            </div>
+            <div class="delete-warning" role="note">
+                <strong>Confirm deletion</strong>
+                <p>This action is permanent and requires the administrator password.</p>
+            </div>
+            <form action="/categories/<%= category.id %>/delete" method="POST" data-delete-form>
+                <div class="fields">
+                    <div class="field field-wide">
+                        <label for="sure">Are you sure? <span>*</span></label>
+                        <select id="sure" name="sure" required>
+                            <option value="no" selected>No, keep this category</option>
+                            <option value="yes">Yes, delete this category</option>
+                        </select>
+                    </div>
+                    <div class="field field-wide">
+                        <label for="admin_pass">Admin password <span>*</span></label>
+                        <input
+                            type="password"
+                            id="admin_pass"
+                            name="admin_pass"
+                            autocomplete="current-password"
+                            required
+                            placeholder="Enter admin password"
+                        >
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <a class="btn btn-outline" href="/#categories">Cancel</a>
+                    <button type="submit" class="btn btn-danger">Delete category</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+<%- include('partials/footer') %>

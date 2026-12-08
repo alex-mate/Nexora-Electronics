@@ -1,0 +1,162 @@
+<%- include('partials/head', { title: 'Edit product', active: 'manage' }) %>
+<main id="main" class="shell page-main form-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span>Edit product</span>
+    </nav>
+    <section class="page-intro">
+        <div>
+            <span class="eyebrow">03 / INVENTORY MANAGEMENT</span>
+            <h1>Edit product<span class="brand-dot">.</span></h1>
+            <p>Update the information below and confirm with your admin password.</p>
+        </div>
+    </section>
+    <div class="form-layout">
+        <aside class="form-aside">
+            <span class="aside-icon" aria-hidden="true">✎</span>
+            <h2>Keep your catalogue current.</h2>
+            <p>Changes are reflected in the inventory after you save.</p>
+            <div class="aside-rule"></div>
+            <span class="eyebrow">REQUIRED FIELDS</span>
+            <p>Fields marked with an asterisk (*) must be completed.</p>
+        </aside>
+        <section class="form-panel">
+            <div class="form-heading">
+                <h2>Product information</h2>
+                <p>Edit existing record</p>
+            </div>
+            <%- include('partials/errors', {
+                messages: typeof errors !== 'undefined'
+                    ? errors
+                    : (typeof error !== 'undefined' ? error : [])
+            }) %>
+            <form action="/products/<%= product.id %>/update" method="POST">
+                <div class="fields">
+                    <div class="field field-wide">
+                        <label for="categoryId">Category <span>*</span></label>
+                        <select id="categoryId" name="categoryId" required>
+                            <option
+                                value=""
+                                disabled
+                                <%= !(product.categoryId ?? product.category_id) ? 'selected' : '' %>
+                            >Select a category</option>
+                            <% categories.forEach(function (category) { %>
+                                <% const selected = String(category.id) ===
+                                    String(product.categoryId ?? product.category_id ?? ''); %>
+                                <option
+                                    value="<%= category.id %>"
+                                    <%= selected ? 'selected' : '' %>
+                                ><%= category.name %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+                    <div class="field field-wide">
+                        <label for="name">Product name <span>*</span></label>
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            value="<%= product.name ?? '' %>"
+                            required
+                            maxlength="100"
+                            placeholder="e.g. Vivobook S16 OLED"
+                        >
+                    </div>
+                    <div class="field">
+                        <label for="brand">Brand <span>*</span></label>
+                        <input
+                            id="brand"
+                            name="brand"
+                            type="text"
+                            value="<%= product.brand ?? '' %>"
+                            required
+                            maxlength="100"
+                            placeholder="e.g. ASUS"
+                        >
+                    </div>
+                    <div class="field">
+                        <label for="model">Model <small>Optional</small></label>
+                        <input
+                            id="model"
+                            name="model"
+                            type="text"
+                            value="<%= product.model ?? '' %>"
+                            maxlength="100"
+                            placeholder="e.g. S16"
+                        >
+                    </div>
+                    <div class="field field-wide">
+                        <label for="description">Description <span>*</span></label>
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="4"
+                            maxlength="1000"
+                            required
+                            placeholder="Describe this product..."
+                        ><%= product.description ?? '' %></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="price">Price (£) <span>*</span></label>
+                        <input
+                            id="price"
+                            name="price"
+                            type="number"
+                            value="<%= product.price ?? '' %>"
+                            required
+                            min="0"
+                            step="0.01"
+                            placeholder="99.99"
+                        >
+                    </div>
+                    <div class="field">
+                        <label for="stock_qty">Stock quantity <span>*</span></label>
+                        <input
+                            id="stock_qty"
+                            name="stock_qty"
+                            type="number"
+                            value="<%= product.stock_qty ?? '' %>"
+                            required
+                            min="0"
+                            step="1"
+                            placeholder="0"
+                        >
+                    </div>
+                    <div class="field field-wide">
+                        <label for="image_url">Image URL <small>Optional</small></label>
+                        <input
+                            id="image_url"
+                            name="image_url"
+                            type="text"
+                            value="<%= product.image_url ?? '' %>"
+                            placeholder="https://example.com/image.jpg"
+                        >
+                    </div>
+                </div>
+                <section class="security-block">
+                    <div>
+                        <strong>Administrator confirmation</strong>
+                        <p>Editing an existing record requires the admin password.</p>
+                    </div>
+                    <div class="field">
+                        <label for="admin_pass">Admin password <span>*</span></label>
+                        <input
+                            id="admin_pass"
+                            name="admin_pass"
+                            type="password"
+                            autocomplete="current-password"
+                            required
+                            placeholder="Enter admin password"
+                        >
+                    </div>
+                </section>
+                <div class="form-actions">
+                    <a class="btn btn-outline" href="/products/<%= product.id %>">Cancel</a>
+                    <button class="btn btn-primary" type="submit">Save changes</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,94 @@
+<%- include('partials/head', { title: 'Edit category', active: 'manage' }) %>
+<main id="main" class="shell page-main form-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span>Edit category</span>
+    </nav>
+    <section class="page-intro">
+        <div>
+            <span class="eyebrow">03 / INVENTORY MANAGEMENT</span>
+            <h1>Edit category<span class="brand-dot">.</span></h1>
+            <p>Update the information below and confirm with your admin password.</p>
+        </div>
+    </section>
+    <div class="form-layout">
+        <aside class="form-aside">
+            <span class="aside-icon" aria-hidden="true">✎</span>
+            <h2>Keep your catalogue current.</h2>
+            <p>Changes are reflected in the inventory after you save.</p>
+            <div class="aside-rule"></div>
+            <span class="eyebrow">REQUIRED FIELDS</span>
+            <p>Fields marked with an asterisk (*) must be completed.</p>
+        </aside>
+        <section class="form-panel">
+            <div class="form-heading">
+                <h2>Category information</h2>
+                <p>Edit existing record</p>
+            </div>
+            <%- include('partials/errors', {
+                messages: typeof errors !== 'undefined'
+                    ? errors
+                    : (typeof error !== 'undefined' ? error : [])
+            }) %>
+            <form action="/categories/<%= category.id %>/update" method="POST">
+                <div class="fields">
+                    <div class="field field-wide">
+                        <label for="name">Category name <span>*</span></label>
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            value="<%= category.name ?? '' %>"
+                            required
+                            maxlength="100"
+                            placeholder="e.g. Laptops"
+                        >
+                    </div>
+                    <div class="field field-wide">
+                        <label for="description">Description <small>Optional</small></label>
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="4"
+                            maxlength="1000"
+                            placeholder="Describe this category..."
+                        ><%= category.description ?? '' %></textarea>
+                    </div>
+                    <div class="field field-wide">
+                        <label for="image_url">Image URL <small>Optional</small></label>
+                        <input
+                            id="image_url"
+                            name="image_url"
+                            type="text"
+                            value="<%= category.image_url ?? '' %>"
+                            placeholder="https://example.com/image.jpg"
+                        >
+                    </div>
+                </div>
+                <section class="security-block">
+                    <div>
+                        <strong>Administrator confirmation</strong>
+                        <p>Editing an existing record requires the admin password.</p>
+                    </div>
+                    <div class="field">
+                        <label for="adminPass">Admin password <span>*</span></label>
+                        <input
+                            id="adminPass"
+                            name="adminPass"
+                            type="password"
+                            autocomplete="current-password"
+                            required
+                            placeholder="Enter admin password"
+                        >
+                    </div>
+                </section>
+                <div class="form-actions">
+                    <a class="btn btn-outline" href="/#categories">Cancel</a>
+                    <button class="btn btn-primary" type="submit">Save changes</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+<%- include('partials/footer') %>

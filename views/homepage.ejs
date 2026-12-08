@@ -1,0 +1,49 @@
+<%- include('partials/head', { title: 'Technology. Simplified.', active: 'home' }) %>
+<main id="main" class="shell home-main">
+    <section class="hero">
+        <div class="hero-copy">
+            <span class="eyebrow hero-eyebrow"><span class="signal-dot"></span> THE NEXORA CATALOGUE</span>
+            <h1>Technology.<br><span>Simplified.</span></h1>
+            <p>
+                Discover a smarter way to explore electronics. From everyday essentials to powerful hardware, find the right technology in one place.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#categories">Explore categories</a>
+                <a class="btn btn-ghost" href="/products/new">Add a product</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <img src="/images/hero.svg" alt="" width="720" height="500">
+            <div class="visual-label">
+                <span class="signal-dot"></span>
+                BUILT FOR WHAT'S NEXT.
+            </div>
+        </div>
+        <div class="hero-index" aria-hidden="true">01 / NEXORA</div>
+    </section>
+    <div class="catalogue-strip">
+        <div>
+            <strong><%= categories.length %></strong>
+            <span>Product categories</span>
+        </div>
+        <div>
+            <strong>01</strong>
+            <span>Connected catalogue</span>
+        </div>
+        <div>
+            <span>Browse, manage and update inventory</span>
+        </div>
+    </div>
+    <section id="categories" class="section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">01 / EXPLORE</span>
+                <h2>Shop by category<span class="brand-dot">.</span></h2>
+                <p>Find your next device or manage the catalogue.</p>
+            </div>
+            <a class="btn btn-outline" href="/categories/new">+ Add category</a>
+        </div>
+        <%- include('category') %>
+    </section>
+</main>
+<%- include('partials/footer') %>

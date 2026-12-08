@@ -1,0 +1,77 @@
+<%- include('partials/head', { title: 'Add category', active: 'manage' }) %>
+<main id="main" class="shell page-main form-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span>Add category</span>
+    </nav>
+    <section class="page-intro">
+        <div>
+            <span class="eyebrow">03 / INVENTORY MANAGEMENT</span>
+            <h1>Add category<span class="brand-dot">.</span></h1>
+            <p>Enter the information below to create a new category in the catalogue.</p>
+        </div>
+    </section>
+    <div class="form-layout">
+        <aside class="form-aside">
+            <span class="aside-icon" aria-hidden="true">+</span>
+            <h2>Build your catalogue.</h2>
+            <p>Accurate product and category information makes your inventory easier to navigate.</p>
+            <div class="aside-rule"></div>
+            <span class="eyebrow">REQUIRED FIELDS</span>
+            <p>Fields marked with an asterisk (*) must be completed.</p>
+        </aside>
+        <section class="form-panel">
+            <div class="form-heading">
+                <h2>Category information</h2>
+                <p>New inventory record</p>
+            </div>
+            <%- include('partials/errors', {
+                messages: typeof errors !== 'undefined'
+                    ? errors
+                    : (typeof error !== 'undefined' ? error : [])
+            }) %>
+            <form action="/categories/new" method="POST">
+                <div class="fields">
+                    <div class="field field-wide">
+                        <label for="name">Category name <span>*</span></label>
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            value="<%= category.name ?? '' %>"
+                            required
+                            maxlength="100"
+                            placeholder="e.g. Laptops"
+                        >
+                    </div>
+                    <div class="field field-wide">
+                        <label for="description">Description <small>Optional</small></label>
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="4"
+                            maxlength="1000"
+                            placeholder="Describe this category..."
+                        ><%= category.description ?? '' %></textarea>
+                    </div>
+                    <div class="field field-wide">
+                        <label for="image_url">Image URL <small>Optional</small></label>
+                        <input
+                            id="image_url"
+                            name="image_url"
+                            type="text"
+                            value="<%= category.image_url ?? '' %>"
+                            placeholder="https://example.com/image.jpg"
+                        >
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <a class="btn btn-outline" href="/#categories">Cancel</a>
+                    <button class="btn btn-primary" type="submit">Create category</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+<%- include('partials/footer') %>

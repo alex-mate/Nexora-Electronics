@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#162a6e"/>
+      <stop offset=".55" stop-color="#315cce"/>
+      <stop offset="1" stop-color="#63c7f9"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#dbe6f3"/>
+      <stop offset="1" stop-color="#8c9db5"/>
+    </linearGradient>
+    <radialGradient id="bg">
+      <stop stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#dce7f5"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <g fill="none" stroke="#fff" opacity=".65">
+    <circle cx="300" cy="190" r="145"/>
+    <circle cx="300" cy="190" r="178"/>
+  </g>
+  <path d="M30 350H570" stroke="#bfcee3" stroke-dasharray="4 6" opacity=".5"/>
+  <g transform="translate(113 90) scale(1.16)">
+    <ellipse cx="160" cy="192" rx="172" ry="14" fill="#172a4b" opacity=".15"/>
+    <rect x="23" y="0" width="274" height="173" rx="12" fill="#18253b" stroke="#7187a7" stroke-width="2"/>
+    <rect x="32" y="9" width="256" height="154" rx="6" fill="url(#screen)"/>
+    <path d="M32 126 Q105 34 157 112 T288 42 V163H32Z" fill="#57c6ff" opacity=".72"/>
+    <path d="M32 145 Q100 58 165 130 T288 75 V163H32Z" fill="#183e9c" opacity=".75"/>
+    <circle cx="160" cy="5" r="1.7" fill="#9aaecb"/>
+    <path d="M23 173H297L323 187Q323 194 310 194H10Q-3 194 0 187Z" fill="url(#metal)"/>
+    <path d="M127 174H193L187 179H133Z" fill="#657990"/>
+  </g>
+</svg>

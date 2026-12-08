@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#162a6e"/>
+      <stop offset=".55" stop-color="#315cce"/>
+      <stop offset="1" stop-color="#63c7f9"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#dbe6f3"/>
+      <stop offset="1" stop-color="#8c9db5"/>
+    </linearGradient>
+    <radialGradient id="bg">
+      <stop stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#dce7f5"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <g fill="none" stroke="#fff" opacity=".65">
+    <circle cx="300" cy="190" r="145"/>
+    <circle cx="300" cy="190" r="178"/>
+  </g>
+  <path d="M30 350H570" stroke="#bfcee3" stroke-dasharray="4 6" opacity=".5"/>
+  <g transform="translate(196 68) scale(1.32)">
+    <ellipse cx="55" cy="193" rx="70" ry="11" fill="#182945" opacity=".18"/>
+    <rect width="104" height="190" rx="18" fill="#18253b" stroke="#8297b3" stroke-width="2"/>
+    <rect x="5" y="5" width="94" height="180" rx="14" fill="url(#screen)"/>
+    <path d="M5 135 Q45 65 99 40V185H5Z" fill="#55c8ff" opacity=".65"/>
+    <path d="M5 164Q45 108 99 94V185H5Z" fill="#283a99" opacity=".75"/>
+    <rect x="34" y="10" width="36" height="7" rx="4" fill="#111b2b"/>
+  </g>
+  <g transform="translate(313 94) scale(1.1)">
+    <ellipse cx="55" cy="193" rx="70" ry="11" fill="#182945" opacity=".18"/>
+    <rect width="104" height="190" rx="18" fill="#18253b" stroke="#8297b3" stroke-width="2"/>
+    <rect x="5" y="5" width="94" height="180" rx="14" fill="url(#screen)"/>
+    <path d="M5 135 Q45 65 99 40V185H5Z" fill="#55c8ff" opacity=".65"/>
+    <path d="M5 164Q45 108 99 94V185H5Z" fill="#283a99" opacity=".75"/>
+    <rect x="34" y="10" width="36" height="7" rx="4" fill="#111b2b"/>
+  </g>
+</svg>

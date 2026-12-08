@@ -1,0 +1,10 @@
+<% if (messages && messages.length) { %>
+    <div class="validation" role="alert" id="form-errors">
+        <strong>Please review the following fields.</strong>
+        <ul>
+            <% messages.forEach(function (error) { %>
+                <li><%= error.msg || error %></li>
+            <% }); %>
+        </ul>
+    </div>
+<% } %>

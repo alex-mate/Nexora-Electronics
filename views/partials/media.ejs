@@ -1,0 +1,41 @@
+<%
+    const label = String(item.name || '').toLowerCase();
+    const signature = [label, item.brand, item.model]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+
+    let kind = 'generic';
+
+    if (/laptop|vivobook|macbook|legion|notebook|thinkpad/.test(signature)) {
+        kind = 'laptops';
+    } else if (/smartphone|iphone|galaxy s\d|pixel|phone/.test(signature)) {
+        kind = 'smartphones';
+    } else if (/tablet|ipad|galaxy tab|lenovo tab/.test(signature)) {
+        kind = 'tablets';
+    } else if (/monitor|odyssey|ultragear|ultrasharp|display/.test(signature)) {
+        kind = 'monitors';
+    } else if (/component|geforce|rtx|ryzen|ssd|990 pro|processor|graphics/.test(signature)) {
+        kind = 'components';
+    } else if (/accessor|mouse|master 3s|keychron|headphone|wh-1000/.test(signature)) {
+        kind = 'accessories';
+    }
+
+    const fallback = '/images/' + kind + '.svg';
+    const provided = typeof item.image_url === 'string'
+        && /^https?:\/\//i.test(item.image_url.trim())
+        ? item.image_url.trim()
+        : '';
+%>
+
+<div class="media-art">
+    <img
+        src="<%= provided || fallback %>"
+        data-fallback="<%= fallback %>"
+        alt="<%= provided ? item.name : '' %>"
+        loading="lazy"
+        decoding="async"
+        width="600"
+        height="400"
+    >
+</div>

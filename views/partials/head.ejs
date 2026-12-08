@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#0b1120">
+        <title><%= title %> | Nexora Electronics</title>
+        <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="/styles.css">
+        <script src="/ui.js" defer></script>
+    </head>
+    <body>
+        <a class="skip" href="#main">Skip to content</a>
+        <header class="site-header">
+            <div class="shell header-inner">
+                <a class="brand" href="/" aria-label="Nexora Electronics home">
+                    <img src="/images/mark.svg" alt="" width="38" height="38">
+                    <span>
+                        <strong>NEXORA<span class="brand-dot">.</span></strong><small>ELECTRONICS</small>
+                    </span>
+                </a>
+                <nav class="main-nav" aria-label="Main navigation">
+                    <a class="<%= active === 'home' ? 'current' : '' %>" href="/">Home</a>
+                    <a href="/#categories">Categories</a>
+                </nav>
+                <div class="header-actions">
+                    <a class="btn btn-outline btn-small" href="/categories/new">+ Category</a>
+                    <a class="btn btn-primary btn-small" href="/products/new">+ Product</a>
+                </div>
+            </div>
+        </header>

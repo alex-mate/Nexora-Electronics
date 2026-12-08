@@ -1,0 +1,40 @@
+<% if (!categories.length) { %>
+    <div class="empty">
+        <h3>No categories yet.</h3>
+        <p>Add a category to start building your inventory.</p>
+        <a class="btn btn-primary" href="/categories/new">Create category</a>
+    </div>
+<% } else { %>
+    <div class="category-grid">
+        <% categories.forEach(function (category, index) { %>
+            <article class="catalogue-card category-card">
+                <a
+                    class="card-media-link"
+                    href="/categories/<%= category.id %>"
+                    aria-label="Browse <%= category.name %>"
+                >
+                    <%- include('partials/media', { item: category }) %>
+                    <span class="media-index"><%= String(index + 1).padStart(2, '0') %></span>
+                </a>
+                <div class="card-content">
+                    <h3><a href="/categories/<%= category.id %>"><%= category.name %></a></h3>
+                    <p><%= category.description || 'Explore products in this category.' %></p>
+                    <div class="card-bottom">
+                        <a class="text-link" href="/categories/<%= category.id %>">Explore</a>
+                        <div class="inline-actions">
+                            <a
+                                href="/categories/<%= category.id %>/update"
+                                aria-label="Edit <%= category.name %>"
+                            >Edit</a>
+                            <a
+                                class="danger-link"
+                                href="/categories/<%= category.id %>/delete"
+                                aria-label="Delete <%= category.name %>"
+                            >Delete</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        <% }); %>
+    </div>
+<% } %>

@@ -1,0 +1,62 @@
+<%- include('partials/head', { title: product ? product.name : 'Product not found', active: 'catalogue' }) %>
+<main id="main" class="shell page-main">
+    <% if (!product) { %>
+        <div class="empty">
+            <h1>Product not found.</h1>
+            <a class="btn btn-primary" href="/">Back home</a>
+        </div>
+    <% } else { %>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span>/</span>
+            <a href="/categories/<%= product.category_id %>">Products</a>
+            <span>/</span>
+            <span><%= product.name %></span>
+        </nav>
+        <section class="detail-layout">
+            <div class="detail-media">
+                <%- include('partials/media', { item: product }) %>
+                <span class="media-index">NEXORA / PRODUCT</span>
+            </div>
+            <div class="detail-copy">
+                <span class="eyebrow"><%= product.brand %> / PRODUCT DETAILS</span>
+                <h1><%= product.name %><span class="brand-dot">.</span></h1>
+                <p class="detail-description">
+                    <%= product.description || 'No description has been provided.' %>
+                </p>
+                <div class="detail-price">
+                    <%= new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(Number(product.price)) %>
+                </div>
+                <span
+                    class="stock stock-static <%= Number(product.stock_qty) > 0 ? 'in-stock' : 'out-stock' %>"
+                ><%= Number(product.stock_qty) > 0 ? 'In stock' : 'Out of stock' %></span>
+                <div class="specs">
+                    <div>
+                        <span>Brand</span>
+                        <strong><%= product.brand %></strong>
+                    </div>
+                    <div>
+                        <span>Model</span>
+                        <strong><%= product.model || '—' %></strong>
+                    </div>
+                    <div>
+                        <span>Stock quantity</span>
+                        <strong><%= product.stock_qty %> units</strong>
+                    </div>
+                    <div>
+                        <span>Product ID</span>
+                        <strong>#<%= product.id %></strong>
+                    </div>
+                </div>
+                <div class="detail-actions">
+                    <a class="btn btn-primary" href="/products/<%= product.id %>/update">Edit product</a>
+                    <a class="btn btn-danger-outline" href="/products/<%= product.id %>/delete">
+                        Delete product
+                    </a>
+                </div>
+                <p class="microcopy">Administrator password required to edit or delete.</p>
+            </div>
+        </section>
+    <% } %>
+</main>
+<%- include('partials/footer') %>

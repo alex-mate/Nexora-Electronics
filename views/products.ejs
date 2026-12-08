@@ -1,0 +1,65 @@
+<%- include('partials/head', { title: 'Products', active: 'catalogue' }) %>
+<main id="main" class="shell page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span>Products</span>
+    </nav>
+    <section class="page-intro">
+        <div>
+            <span class="eyebrow">02 / CATALOGUE</span>
+            <h1>Discover products<span class="brand-dot">.</span></h1>
+            <p>Explore the products in your selected category.</p>
+        </div>
+        <a class="btn btn-primary" href="/products/new">+ Add product</a>
+    </section>
+    <div class="list-bar">
+        <span>
+            <strong><%= products.length %></strong> <%= products.length === 1 ? 'product' : 'products' %>
+        </span>
+        <a class="text-link" href="/#categories">All categories</a>
+    </div>
+    <% if (!products.length) { %>
+        <div class="empty">
+            <h2>No products in this category.</h2>
+            <p>Start building your catalogue by adding a product.</p>
+            <a class="btn btn-primary" href="/products/new">Add product</a>
+        </div>
+    <% } else { %>
+        <div class="product-grid">
+            <% products.forEach(function (product) { %>
+                <article class="catalogue-card product-card">
+                    <a
+                        class="card-media-link"
+                        href="/products/<%= product.id %>"
+                        aria-label="View <%= product.name %>"
+                    >
+                        <%- include('partials/media', { item: product }) %>
+                        <span class="stock <%= Number(product.stock_qty) > 0 ? 'in-stock' : 'out-stock' %>">
+                            <%= Number(product.stock_qty) > 0 ? 'In stock' : 'Out of stock' %>
+                        </span>
+                    </a>
+                    <div class="card-content">
+                        <span class="product-brand"><%= product.brand %></span>
+                        <h2><a href="/products/<%= product.id %>"><%= product.name %></a></h2>
+                        <p><%= product.description || 'View product details for more information.' %></p>
+                        <div class="price-row">
+                            <strong>
+                                <%= new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(Number(product.price)) %>
+                            </strong>
+                            <span><%= product.stock_qty %> units</span>
+                        </div>
+                        <div class="card-bottom">
+                            <a class="text-link" href="/products/<%= product.id %>">View product</a>
+                            <div class="inline-actions">
+                                <a href="/products/<%= product.id %>/update">Edit</a>
+                                <a class="danger-link" href="/products/<%= product.id %>/delete">Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            <% }); %>
+        </div>
+    <% } %>
+</main>
+<%- include('partials/footer') %>

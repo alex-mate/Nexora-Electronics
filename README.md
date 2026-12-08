@@ -192,7 +192,7 @@ This project demonstrates practical experience with:
 
 ## Live Demo
 
-Coming soon.
+[Live Demo](https://nexora-electronics-1.onrender.com/)
 
 ## Author
 
